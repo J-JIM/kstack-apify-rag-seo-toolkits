@@ -1,0 +1,48 @@
+{
+  "name": "PDF to Markdown & RAG Chunks Pipeline (KStack Lab)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "trigger-1",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/kstack-lab~pdf-to-markdown-rag/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"pdfUrls\": [\"https://arxiv.org/pdf/1706.03762.pdf\"],\n  \"extractTables\": true,\n  \"includeRagChunks\": true,\n  \"chunkSizeTokens\": 512,\n  \"maxPagesPerPdf\": 20\n}"
+      },
+      "id": "apify-pdf-1",
+      "name": "Extract PDF to Markdown & RAG Chunks",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "chunks",
+        "options": {}
+      },
+      "id": "split-chunks-1",
+      "name": "Split RAG Chunks",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [720, 300]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [[{"node": "Extract PDF to Markdown & RAG Chunks", "type": "main", "index": 0}]]
+    },
+    "Extract PDF to Markdown & RAG Chunks": {
+      "main": [[{"node": "Split RAG Chunks", "type": "main", "index": 0}]]
+    }
+  }
+}

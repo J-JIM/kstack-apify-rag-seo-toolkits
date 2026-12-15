@@ -1,0 +1,48 @@
+{
+  "name": "Docs Website to Markdown & RAG Chunks (KStack Lab)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "trigger-1",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/kstack-lab~website-to-markdown-rag/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"urls\": [\"https://docs.python.org/3/tutorial/index.html\"],\n  \"crawlSameOrigin\": true,\n  \"restrictToPathPrefix\": true,\n  \"maxPages\": 15,\n  \"includeRagChunks\": true\n}"
+      },
+      "id": "apify-web-1",
+      "name": "Crawl Docs to Markdown & RAG Chunks",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "chunks",
+        "options": {}
+      },
+      "id": "split-chunks-1",
+      "name": "Split RAG Chunks",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [720, 300]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [[{"node": "Crawl Docs to Markdown & RAG Chunks", "type": "main", "index": 0}]]
+    },
+    "Crawl Docs to Markdown & RAG Chunks": {
+      "main": [[{"node": "Split RAG Chunks", "type": "main", "index": 0}]]
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "SEO, GEO & AI Crawler Readiness Audit (KStack Lab)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "trigger-1",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/kstack-lab~ai-readiness-seo-audit/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"urls\": [\"https://docs.python.org/3/\", \"https://apify.com\"],\n  \"includeGeneratedFixes\": true,\n  \"maxExtraPagesPerSite\": 0\n}"
+      },
+      "id": "apify-seo-1",
+      "name": "Run SEO & GEO AI-Readiness Audit",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [480, 300]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [[{"node": "Run SEO & GEO AI-Readiness Audit", "type": "main", "index": 0}]]
+    }
+  }
+}

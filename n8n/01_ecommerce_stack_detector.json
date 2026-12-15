@@ -1,0 +1,34 @@
+{
+  "name": "E-Commerce Tech Stack & Pixel Enrichment (KStack Lab)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "trigger-1",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/kstack-lab~ecommerce-stack-detector/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"urls\": [\"https://allbirds.com\", \"https://kahi.co.kr\"],\n  \"deepScan\": true\n}"
+      },
+      "id": "apify-ecom-1",
+      "name": "Detect E-Commerce Stack & Pixels",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [480, 300]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [[{"node": "Detect E-Commerce Stack & Pixels", "type": "main", "index": 0}]]
+    }
+  }
+}
